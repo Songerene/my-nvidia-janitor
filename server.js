@@ -488,8 +488,16 @@ async function callWithFallback(baseRequest, models, enableThinking, clientReaso
 
       return { response: res, model };
 
-    } catch (err) {
+    }catch (err) {
       lastError = err;
+
+      console.error('[NVIDIA ERROR] Status:', err.response?.status);
+      console.error('[NVIDIA ERROR] Response:', err.response?.data);
+      console.error(
+        '[NVIDIA ERROR] Request ID:',
+        err.response?.headers?.['x-request-id']
+      );
+
       console.warn(
         `[FALLBACK] Model failed: ${model}`,
         err.response?.status,
