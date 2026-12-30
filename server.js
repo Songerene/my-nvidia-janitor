@@ -493,11 +493,11 @@ async function callWithFallback(baseRequest, models, enableThinking, clientReaso
 
       console.error('[NVIDIA ERROR] Status:', err.response?.status);
       console.error(
-  '[NVIDIA ERROR] Response:',
-  typeof err.response?.data === 'string'
-    ? err.response.data
-    : JSON.stringify(err.response?.data)
-);
+        '[NVIDIA ERROR] Response:',
+        typeof err.response?.data === 'string'
+          ? err.response.data
+          : '[Non-text response body]'
+      );
       console.error(
         '[NVIDIA ERROR] Request ID:',
         err.response?.headers?.['x-request-id']
